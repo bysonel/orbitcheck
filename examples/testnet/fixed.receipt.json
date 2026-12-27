@@ -1,0 +1,171 @@
+{
+  "manifest": {
+    "version": 1,
+    "network": "testnet",
+    "source": "GCT3LWB7S7BFWYOR3EFO5DGNA6ATGBG2RELQ76EH7GQRLCAML6HYVZQ7",
+    "minLedgers": 120,
+    "nodes": [
+      {
+        "name": "probe",
+        "id": "CBLWN6KUHMJAF5MQL6I5FYP277OJ3L5ORQQVCFCL7JJL6H4ESLMFEM2V",
+        "wasm": "5935080ba81910a7f50ec40fdad72f9684d653fdc609c9f99fe90b8563c69998",
+        "reads": []
+      },
+      {
+        "name": "quotes",
+        "id": "CCW25IMLKSXXMQWF4YGW3X3OPSQH2RZQ3BIQDEZH7S423WI3YACAPSW4",
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "reads": [
+          {
+            "method": "revision",
+            "equals": 2
+          }
+        ]
+      },
+      {
+        "name": "router",
+        "id": "CDN53NZQRVBVI4537EQ6J5QFYSCVXBUWARGQO2SXQZRFZ7NLTH5W55UD",
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "reads": [
+          {
+            "method": "revision",
+            "equals": 2
+          },
+          {
+            "method": "upstream",
+            "target": "quotes"
+          }
+        ]
+      },
+      {
+        "name": "checkout",
+        "id": "CDBV7PPXYHWV6JNJARXH6MSVRXGGGGBKE6TZM2HSYYENKKQHZX4HAOMP",
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "reads": [
+          {
+            "method": "revision",
+            "equals": 3
+          },
+          {
+            "method": "upstream",
+            "target": "router"
+          }
+        ]
+      },
+      {
+        "name": "receipts",
+        "id": "CDEQW6LDAFXERLR3K2AURPHSYUC7JDVEJZLSNKKYRM5EPGSIIFFAY2AG",
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "reads": [
+          {
+            "method": "revision",
+            "equals": 1
+          },
+          {
+            "method": "upstream",
+            "target": "checkout"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "network": "testnet",
+    "recordedAt": "2026-12-27T15:04:38.777Z",
+    "ledger": 6472043,
+    "entries": {
+      "probe": {
+        "wasm": "5935080ba81910a7f50ec40fdad72f9684d653fdc609c9f99fe90b8563c69998",
+        "instanceUntil": 6592994,
+        "modified": 6472035,
+        "codeModified": 6472033,
+        "codeUntil": 6592992,
+        "values": {}
+      },
+      "quotes": {
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "instanceUntil": 6592996,
+        "modified": 6472037,
+        "codeModified": 6472034,
+        "codeUntil": 6592993,
+        "values": {
+          "revision": 2
+        }
+      },
+      "router": {
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "instanceUntil": 6593000,
+        "modified": 6472041,
+        "codeModified": 6472034,
+        "codeUntil": 6592993,
+        "values": {
+          "revision": 2,
+          "upstream": "CCW25IMLKSXXMQWF4YGW3X3OPSQH2RZQ3BIQDEZH7S423WI3YACAPSW4"
+        }
+      },
+      "checkout": {
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "instanceUntil": 6593001,
+        "modified": 6472042,
+        "codeModified": 6472034,
+        "codeUntil": 6592993,
+        "values": {
+          "revision": 3,
+          "upstream": "CDN53NZQRVBVI4537EQ6J5QFYSCVXBUWARGQO2SXQZRFZ7NLTH5W55UD"
+        }
+      },
+      "receipts": {
+        "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+        "instanceUntil": 6593002,
+        "modified": 6472043,
+        "codeModified": 6472034,
+        "codeUntil": 6592993,
+        "values": {
+          "revision": 1,
+          "upstream": "CDBV7PPXYHWV6JNJARXH6MSVRXGGGGBKE6TZM2HSYYENKKQHZX4HAOMP"
+        }
+      }
+    },
+    "probe": {
+      "before": 6472043,
+      "simulation": 6472043,
+      "execution": 6472043,
+      "readKeys": 7
+    }
+  },
+  "decision": {
+    "ok": true,
+    "rows": [
+      {
+        "name": "probe",
+        "faults": [],
+        "upstream": [],
+        "state": "ready"
+      },
+      {
+        "name": "quotes",
+        "faults": [],
+        "upstream": [],
+        "state": "ready"
+      },
+      {
+        "name": "router",
+        "faults": [],
+        "upstream": [],
+        "state": "ready"
+      },
+      {
+        "name": "checkout",
+        "faults": [],
+        "upstream": [],
+        "state": "ready"
+      },
+      {
+        "name": "receipts",
+        "faults": [],
+        "upstream": [],
+        "state": "ready"
+      }
+    ]
+  }
+}

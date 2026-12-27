@@ -1,0 +1,23 @@
+{
+  "name": "orbitcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node cli.mjs demo",
+    "live": "node cli.mjs live",
+    "check": "node cli.mjs check",
+    "serve": "node cli.mjs serve",
+    "test:ui": "node test/browser.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

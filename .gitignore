@@ -1,0 +1,10 @@
+.evidence/
+node_modules/
+target/
+out/
+.env*
+.DS_Store
+*.log
+playwright-report/
+test-results/
+test_snapshots/

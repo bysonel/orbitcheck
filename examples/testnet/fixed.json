@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "network": "testnet",
+  "source": "GCT3LWB7S7BFWYOR3EFO5DGNA6ATGBG2RELQ76EH7GQRLCAML6HYVZQ7",
+  "minLedgers": 120,
+  "nodes": [
+    {
+      "name": "probe",
+      "id": "CBLWN6KUHMJAF5MQL6I5FYP277OJ3L5ORQQVCFCL7JJL6H4ESLMFEM2V",
+      "wasm": "5935080ba81910a7f50ec40fdad72f9684d653fdc609c9f99fe90b8563c69998",
+      "reads": []
+    },
+    {
+      "name": "quotes",
+      "id": "CCW25IMLKSXXMQWF4YGW3X3OPSQH2RZQ3BIQDEZH7S423WI3YACAPSW4",
+      "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+      "reads": [
+        {
+          "method": "revision",
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "id": "CDN53NZQRVBVI4537EQ6J5QFYSCVXBUWARGQO2SXQZRFZ7NLTH5W55UD",
+      "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+      "reads": [
+        {
+          "method": "revision",
+          "equals": 2
+        },
+        {
+          "method": "upstream",
+          "target": "quotes"
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "id": "CDBV7PPXYHWV6JNJARXH6MSVRXGGGGBKE6TZM2HSYYENKKQHZX4HAOMP",
+      "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+      "reads": [
+        {
+          "method": "revision",
+          "equals": 3
+        },
+        {
+          "method": "upstream",
+          "target": "router"
+        }
+      ]
+    },
+    {
+      "name": "receipts",
+      "id": "CDEQW6LDAFXERLR3K2AURPHSYUC7JDVEJZLSNKKYRM5EPGSIIFFAY2AG",
+      "wasm": "0bf437d89c4136227af2c196d2377b5e9165d8754ef4d0401da9140954362ee1",
+      "reads": [
+        {
+          "method": "revision",
+          "equals": 1
+        },
+        {
+          "method": "upstream",
+          "target": "checkout"
+        }
+      ]
+    }
+  ]
+}
